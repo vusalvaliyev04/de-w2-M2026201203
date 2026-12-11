@@ -1,0 +1,34 @@
+# clean_pandas.py — Həftə 2: çirkli datanın təmizlənməsi (pandas)
+import sys, unicodedata
+import pandas as pd
+
+SID = sys.argv[1] if len(sys.argv) > 1 else "2026201203"
+log = []
+
+def step(name, before, after, reason):
+    """Hər addımı jurnala yazır: əvvəl/sonra sətir sayı və səbəb."""
+    log.append({"addım": name, "əvvəl_sətir": before, "sonra_sətir": after,
+                "təsir_edən_sətir": before - after, "səbəb": reason})
+
+def save():
+    """Jurnalı cleaning_log.csv faylına yazır və ekranda göstərir."""
+    pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8")
+    print(pd.DataFrame(log).to_string(index=False))
+    print("-" * 60)
+
+orders = pd.read_csv(f"orders_{SID}.csv", dtype={"amount": "string"}, keep_default_na=False)
+cust = pd.read_json(f"customers_{SID}.jsonl", lines=True)
+
+# ---------- Addım 1: şəhər adlarını vahid formaya salmaq ----------
+CITY_MAP = {"baki": "Bakı", "baku": "Bakı", "bakı": "Bakı",
+            "gəncə": "Gəncə", "gence": "Gəncə", "ganja": "Gəncə",
+            "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+            "lənkəran": "Lənkəran", "lankaran": "Lənkəran"}
+key = (cust["city"].map(lambda s: unicodedata.normalize("NFC", s))
+       .str.strip().str.lower())
+n = len(cust)
+cust["city"] = key.map(CITY_MAP)
+assert cust["city"].notna().all(), "Xəritədə olmayan şəhər var!"
+step("cust_city_normalize", n, len(cust), "11 müxtəlif yazılış → 4 şəhər (sətir silinmir)")
+print(cust["city"].value_counts())
+save()
