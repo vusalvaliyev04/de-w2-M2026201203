@@ -5,3 +5,4 @@ cust_drop_duplicates,2222,2203,19,eyni müştəri sətri iki dəfə yazılıb
 ord_drop_duplicates,61601,61203,398,bütün sütunları eyni olan təkrar sifariş sətirləri
 ord_drop_na_amount,61203,61011,192,"amount='N/A' — gəlir hesablana bilmir, doldurmuruq"
 ord_drop_negative,61011,60714,297,"mənfi məbləğ — qaytarma işarəsi yoxdur, səhv sayılır"
+ord_drop_future_date,60714,60596,118,2027 tarixi — gələcəkdə olan sifariş ola bilməz

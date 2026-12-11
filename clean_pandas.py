@@ -67,3 +67,10 @@ n = len(orders)
 orders = orders[orders["amount"] > 0]
 step("ord_drop_negative", n, len(orders), "mənfi məbləğ — qaytarma işarəsi yoxdur, səhv sayılır")
 save()
+
+# ---------- Addım 7: gələcək tarixli sifarişləri silmək ----------
+orders["order_date"] = pd.to_datetime(orders["order_date"], format="%d.%m.%Y")
+n = len(orders)
+orders = orders[orders["order_date"] <= "2026-12-31"]
+step("ord_drop_future_date", n, len(orders), "2027 tarixi — gələcəkdə olan sifariş ola bilməz")
+save()
