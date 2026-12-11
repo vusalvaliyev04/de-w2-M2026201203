@@ -1,0 +1,6 @@
+orders_*.csv
+customers_*.jsonl
+orphan_orders_*.csv
+pivot_*.csv
+__pycache__/
+.ipynb_checkpoints/
