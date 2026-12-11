@@ -74,3 +74,10 @@ n = len(orders)
 orders = orders[orders["order_date"] <= "2026-12-31"]
 step("ord_drop_future_date", n, len(orders), "2027 tarixi — gələcəkdə olan sifariş ola bilməz")
 save()
+
+# ---------- Addım 8: outlier-ləri (×500 səhv məbləğləri) silmək ----------
+OUTLIER_LIMIT = 1500  # normal məbləğlər <= 819.48, səhvlər >= 1820 — arada boşluq var
+n = len(orders)
+orders = orders[orders["amount"] <= OUTLIER_LIMIT]
+step("ord_drop_outlier", n, len(orders), f"amount>{OUTLIER_LIMIT}: ~×500 daxiletmə səhvi")
+save()
