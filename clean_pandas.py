@@ -41,3 +41,10 @@ step("cust_phone_normalize", n, len(cust),
      "3 format (+994 50 / 050- / (055)) → +994XXXXXXXXX (sətir silinmir)")
 print(cust["phone"].head())
 save()
+
+# ---------- Addım 3: müştəri dublikatlarını silmək ----------
+n = len(cust)
+cust = cust.drop_duplicates()
+step("cust_drop_duplicates", n, len(cust), "eyni müştəri sətri iki dəfə yazılıb")
+assert cust["customer_id"].is_unique, "Hələ də təkrarlanan customer_id var!"
+save()
