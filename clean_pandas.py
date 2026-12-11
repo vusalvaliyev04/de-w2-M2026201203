@@ -103,3 +103,30 @@ merged = merged[merged["_merge"] == "both"].drop(columns="_merge")
 step("merge_drop_orphans", n, len(merged),
      "customer_id müştəri cədvəlində yoxdur — ayrı fayla çıxarıldı, analitikadan kənarlaşdırıldı")
 save()
+
+# ---------- Addım 11: analitik cədvəllər (tapşırıq 4) ----------
+# (a) şəhər × ay gəlir pivotu — yalnız completed sifarişlər
+done = merged[merged["status"] == "completed"].copy()
+done["month"] = done["order_date"].dt.month
+pivot = done.pivot_table(index="city", columns="month", values="amount",
+                         aggfunc="sum", fill_value=0).round(2)
+pivot.to_csv("pivot_city_month_pandas.csv")
+print("\n(a) Şəhər × ay gəlir (completed):\n", pivot)
+
+# (b) müştərinin 1-ci və 2-ci sifarişi arasındakı günlərin medianı
+first2 = (merged.sort_values(["customer_id", "order_date", "order_id"])
+          .groupby("customer_id").head(2))
+first2 = first2.assign(rn=first2.groupby("customer_id").cumcount())
+w = first2.pivot(index="customer_id", columns="rn", values="order_date").dropna()
+median_days = (w[1] - w[0]).dt.days.median()
+print("\n(b) 1-ci → 2-ci sifariş, median gün:", median_days, "| müştəri sayı:", len(w))
+
+# (c) gəlirin ən çox olduğu ay və şəhər
+by_month = done.groupby("month")["amount"].sum()
+by_city = done.groupby("city")["amount"].sum()
+cell = pivot.stack()
+print("\n(c) Ən gəlirli ay:", by_month.idxmax(), round(by_month.max(), 2))
+print("    Ən gəlirli şəhər:", by_city.idxmax(), round(by_city.max(), 2))
+print("    Ən gəlirli şəhər × ay:", cell.idxmax(), cell.max())
+print("    Ümumi completed gəlir:", round(done["amount"].sum(), 2), "| sifariş sayı:", len(done))
+
