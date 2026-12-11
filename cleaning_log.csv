@@ -4,3 +4,4 @@ cust_phone_normalize,2222,2222,0,3 format (+994 50 / 050- / (055)) → +994XXXXX
 cust_drop_duplicates,2222,2203,19,eyni müştəri sətri iki dəfə yazılıb
 ord_drop_duplicates,61601,61203,398,bütün sütunları eyni olan təkrar sifariş sətirləri
 ord_drop_na_amount,61203,61011,192,"amount='N/A' — gəlir hesablana bilmir, doldurmuruq"
+ord_drop_negative,61011,60714,297,"mənfi məbləğ — qaytarma işarəsi yoxdur, səhv sayılır"

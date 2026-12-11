@@ -61,3 +61,9 @@ orders = orders[orders["amount"] != "N/A"].copy()
 orders["amount"] = orders["amount"].astype(float)
 step("ord_drop_na_amount", n, len(orders), "amount='N/A' — gəlir hesablana bilmir, doldurmuruq")
 save()
+
+# ---------- Addım 6: mənfi məbləğləri silmək ----------
+n = len(orders)
+orders = orders[orders["amount"] > 0]
+step("ord_drop_negative", n, len(orders), "mənfi məbləğ — qaytarma işarəsi yoxdur, səhv sayılır")
+save()
