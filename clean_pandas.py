@@ -48,3 +48,9 @@ cust = cust.drop_duplicates()
 step("cust_drop_duplicates", n, len(cust), "eyni müştəri sətri iki dəfə yazılıb")
 assert cust["customer_id"].is_unique, "Hələ də təkrarlanan customer_id var!"
 save()
+
+# ---------- Addım 4: sifariş dublikatlarını silmək ----------
+n = len(orders)
+orders = orders.drop_duplicates()
+step("ord_drop_duplicates", n, len(orders), "bütün sütunları eyni olan təkrar sifariş sətirləri")
+save()

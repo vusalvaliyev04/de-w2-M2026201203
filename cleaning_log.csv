@@ -2,3 +2,4 @@ addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
 cust_city_normalize,2222,2222,0,11 müxtəlif yazılış → 4 şəhər (sətir silinmir)
 cust_phone_normalize,2222,2222,0,3 format (+994 50 / 050- / (055)) → +994XXXXXXXXX (sətir silinmir)
 cust_drop_duplicates,2222,2203,19,eyni müştəri sətri iki dəfə yazılıb
+ord_drop_duplicates,61601,61203,398,bütün sütunları eyni olan təkrar sifariş sətirləri
