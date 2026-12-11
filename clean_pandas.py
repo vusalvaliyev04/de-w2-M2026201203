@@ -81,3 +81,10 @@ n = len(orders)
 orders = orders[orders["amount"] <= OUTLIER_LIMIT]
 step("ord_drop_outlier", n, len(orders), f"amount>{OUTLIER_LIMIT}: ~×500 daxiletmə səhvi")
 save()
+
+# ---------- Addım 9: statusu vahid formaya salmaq ----------
+n = len(orders)
+orders["status"] = orders["status"].str.strip().str.lower()
+step("ord_status_lower", n, len(orders), "Completed/completed → completed (sətir silinmir)")
+print(orders["status"].value_counts())
+save()

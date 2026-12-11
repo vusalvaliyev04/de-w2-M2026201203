@@ -7,3 +7,4 @@ ord_drop_na_amount,61203,61011,192,"amount='N/A' — gəlir hesablana bilmir, do
 ord_drop_negative,61011,60714,297,"mənfi məbləğ — qaytarma işarəsi yoxdur, səhv sayılır"
 ord_drop_future_date,60714,60596,118,2027 tarixi — gələcəkdə olan sifariş ola bilməz
 ord_drop_outlier,60596,60454,142,amount>1500: ~×500 daxiletmə səhvi
+ord_status_lower,60454,60454,0,Completed/completed → completed (sətir silinmir)
