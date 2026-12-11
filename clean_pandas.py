@@ -54,3 +54,10 @@ n = len(orders)
 orders = orders.drop_duplicates()
 step("ord_drop_duplicates", n, len(orders), "bütün sütunları eyni olan təkrar sifariş sətirləri")
 save()
+
+# ---------- Addım 5: boş məbləğləri (N/A) silmək ----------
+n = len(orders)
+orders = orders[orders["amount"] != "N/A"].copy()
+orders["amount"] = orders["amount"].astype(float)
+step("ord_drop_na_amount", n, len(orders), "amount='N/A' — gəlir hesablana bilmir, doldurmuruq")
+save()
