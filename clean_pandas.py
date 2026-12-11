@@ -32,3 +32,12 @@ assert cust["city"].notna().all(), "Xəritədə olmayan şəhər var!"
 step("cust_city_normalize", n, len(cust), "11 müxtəlif yazılış → 4 şəhər (sətir silinmir)")
 print(cust["city"].value_counts())
 save()
+
+# ---------- Addım 2: telefon nömrələrini vahid formata salmaq ----------
+n = len(cust)
+digits = cust["phone"].str.replace(r"\D", "", regex=True)
+cust["phone"] = "+994" + digits.str[-9:]
+step("cust_phone_normalize", n, len(cust),
+     "3 format (+994 50 / 050- / (055)) → +994XXXXXXXXX (sətir silinmir)")
+print(cust["phone"].head())
+save()
