@@ -88,3 +88,18 @@ orders["status"] = orders["status"].str.strip().str.lower()
 step("ord_status_lower", n, len(orders), "Completed/completed → completed (sətir silinmir)")
 print(orders["status"].value_counts())
 save()
+
+# ---------- Addım 10: sifarişləri müştərilərlə birləşdirmək ----------
+merged = orders.merge(cust, on="customer_id", how="left",
+                      validate="many_to_one", indicator=True)
+print(merged["_merge"].value_counts())
+orphans = merged[merged["_merge"] == "left_only"]
+orphans[["order_id", "customer_id", "order_date", "status", "amount"]].to_csv(
+    f"orphan_orders_{SID}.csv", index=False)
+print("Müştərisi tapılmayan sifariş:", len(orphans),
+      "| customer_id aralığı:", orphans["customer_id"].min(), "-", orphans["customer_id"].max())
+n = len(merged)
+merged = merged[merged["_merge"] == "both"].drop(columns="_merge")
+step("merge_drop_orphans", n, len(merged),
+     "customer_id müştəri cədvəlində yoxdur — ayrı fayla çıxarıldı, analitikadan kənarlaşdırıldı")
+save()
